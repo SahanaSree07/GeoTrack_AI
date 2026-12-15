@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "geotrack_spatial": {
+      "transit_weather_peer": "http://localhost:8002/transit_weather_peer"
+    }
+  }
+}

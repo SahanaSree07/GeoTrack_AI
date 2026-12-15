@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>GeoTrack AI Action Bridge</title>
+  </head>
+  <body>
+    <script>
+      // Read-only Open Agentic Web Action Bridge (never exposes private user GPS or JWTs)
+      window.addEventListener("message", async (event) => {
+        const msg = event.data || {};
+        if (msg.type !== "oaw:action") return;
+        const { id, action } = msg;
+        if (action === "geotrack_get_public_capabilities") {
+          event.source?.postMessage(
+            {
+              type: "oaw:action_result",
+              id,
+              ok: true,
+              result: {
+                service: "GeoTrack AI",
+                agents: [
+                  "LocationAgent",
+                  "JourneyAnalysisAgent",
+                  "ETAPredictionAgent",
+                  "RouteRecommendationAgent",
+                  "TravelInsightsAgent",
+                  "SharingPermissionAgent"
+                ],
+                privacy: "sly_data deny-by-default; private user journeys are never exposed cross-origin."
+              }
+            },
+            event.origin
+          );
+          return;
+        }
+        event.source?.postMessage(
+          { type: "oaw:action_result", id, ok: false, error: "Action requires authenticated GeoTrack session." },
+          event.origin
+        );
+      });
+    </script>
+  </body>
+</html>

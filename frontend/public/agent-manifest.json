@@ -1,0 +1,73 @@
+{
+  "brand": "GeoTrack AI – Agentic Spatial Intelligence Network",
+  "spec_profile": "worldwide-agentic-web-mvp-0.3",
+  "networks": [
+    {
+      "name": "geotrack_spatial",
+      "front_man": "geotrack_coordinator",
+      "hocon": "./geotrack_spatial.network.json",
+      "description": "Six-agent spatial intelligence network for live GPS tracking, ETA forecasting, route comparison, travel analytics, and consent-gated sharing.",
+      "tags": ["geospatial", "journey-analytics", "open-agentic-web", "privacy-first"],
+      "sample_queries": [
+        "Where am I currently?",
+        "Estimate my arrival time to Chennai Central.",
+        "Compare this week's travel with last week.",
+        "Check corridor weather via the linked peer agent."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8002",
+    "https://carbonpulse-oracle-262249810904.us-central1.run.app",
+    "https://ngominhtam1998.github.io",
+    "https://agent-atlas-phi.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "consent-required",
+    "deny_origins": [],
+    "private_context_default": "deny",
+    "note": "Visitor consent is required before contacting any peer origin; BYOK keys remain browser-local."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "geotrack_spatial",
+    "front_man": "geotrack_coordinator",
+    "available": true,
+    "endpoint": "http://localhost:8000/open-agentic/mcp"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "geotrack_spatial",
+        "front_man": "geotrack_coordinator",
+        "aliases": ["geotrack_spatial", "geotrack_coordinator"],
+        "url": "geotrack_spatial"
+      }
+    ],
+    "imports": ["transit_weather_peer"],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "fullstack-with-browser-runtime",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "/runtime/oaw-runtime.js",
+    "bridge": "/bridge/action-bridge.html",
+    "agentTools": [
+      "geotrack_get_public_capabilities",
+      "geotrack_estimate_corridor_eta"
+    ]
+  }
+}

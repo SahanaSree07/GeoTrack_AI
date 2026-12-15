@@ -1,0 +1,11 @@
+{
+  "name": "GeoTrack AI – Agentic Spatial Intelligence Network",
+  "description": "Six-agent spatial intelligence platform conforming to Open Agentic Web MVP Profile 0.3.",
+  "url": "http://localhost:3000",
+  "version": "1.0.0",
+  "capabilities": {
+    "openAgenticWebProfile": "0.3",
+    "browserRuntime": "/runtime/oaw-runtime.js",
+    "manifest": "/agent-manifest.json"
+  }
+}

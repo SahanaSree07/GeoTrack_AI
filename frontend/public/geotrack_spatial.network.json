@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "name": "geotrack_spatial",
+    "description": "GeoTrack AI six-agent spatial intelligence network (Open Agentic Web MVP Profile 0.3).",
+    "version": "1.0.0"
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini"
+  },
+  "max_steps": 10,
+  "sly_data_policy": {
+    "default": "deny",
+    "allowed_upstream": [],
+    "allowed_downstream_peers": []
+  },
+  "tools": [
+    {
+      "name": "geotrack_coordinator",
+      "function": {
+        "description": "Front entry coordinator routing spatial queries across Location, Journey Analysis, ETA Prediction, Route Recommendation, Travel Insights, and Sharing Permission agents.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "User journey or spatial query." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Coordinate the 6 specialized GeoTrack agents. Enforce deny-by-default sly_data and never leak private coordinates or credentials to external peers.",
+      "tools": [
+        "location_agent",
+        "journey_analysis_agent",
+        "eta_prediction_agent",
+        "route_recommendation_agent",
+        "travel_insights_agent",
+        "sharing_permission_agent",
+        "geotrack_get_public_capabilities",
+        "geotrack_estimate_corridor_eta"
+      ]
+    },
+    {
+      "name": "location_agent",
+      "function": { "description": "Reads authorised GPS coordinates and current tracking status." },
+      "instructions": "Verify browser location permission before reporting coordinates."
+    },
+    {
+      "name": "journey_analysis_agent",
+      "function": { "description": "Analyses previous journeys, frequent routes, and travel anomalies." },
+      "instructions": "Compute travel summaries strictly from recorded journeys."
+    },
+    {
+      "name": "eta_prediction_agent",
+      "function": { "description": "Estimates arrival time using routing baseline and historical ML regression." },
+      "instructions": "State clearly when historical journey count is insufficient (< 5 completed journeys)."
+    },
+    {
+      "name": "route_recommendation_agent",
+      "function": { "description": "Finds and compares primary and alternative routes." },
+      "instructions": "Compare route distance and estimated travel time clearly."
+    },
+    {
+      "name": "travel_insights_agent",
+      "function": { "description": "Summarizes daily, weekly, and monthly travel habits." },
+      "instructions": "Report real aggregated metrics and frequent destinations."
+    },
+    {
+      "name": "sharing_permission_agent",
+      "function": { "description": "Manages location and journey sharing permissions and revocations." },
+      "instructions": "Require explicit user confirmation before activating any sharing permission."
+    },
+    { "name": "geotrack_get_public_capabilities", "toolbox": "geotrack_get_public_capabilities" },
+    { "name": "geotrack_estimate_corridor_eta", "toolbox": "geotrack_estimate_corridor_eta" }
+  ]
+}
